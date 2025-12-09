@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="status-indicator"></div>
+          <h1>Real-Time Chat</h1>
+        </div>
+        <div class="header-right">
+          <button id="theme-toggle" class="header-btn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="speech-toggle" class="header-btn" title="Enable Speech Recognition">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button id="clear-chat" class="header-btn" title="Clear Chat">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </header>
+
+      <ul id="message-log" class="message-log">
+        <!-- Messages will be dynamically appended here -->
+      </ul>
+
+      <form id="chat-form" class="chat-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        />
+        <button type="button" id="tts-button" class="form-btn" title="Read Message">
+          <i class="fas fa-volume-up"></i>
+        </button>
+        <button type="button" id="mic-button" class="form-btn" title="Voice Input">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button type="submit" id="send-button" class="form-btn" title="Send Message">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </button>
+      </form>
+      
+      <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Socket.IO Client Library -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
